@@ -5,15 +5,17 @@ image::Controlled_Vocabulary_Diagram.drawio.png[]
 
 == Controlled Term
 
-Represents a single thing/concept with no separate literal value. Used to either suggest or restrict values for some fields defined in the DINA models.
+A vocabulary where the selected item *is* the value. The item (identified by its `key`/`term`) is stored as-is and no other value accompanies it. Used to either suggest or restrict the values of a field defined in the DINA models.
 
-Examples: spatial reference system (SRS), type status, coordinate system ...
+Examples: spatial reference system (SRS), coordinate format (`coordinateFormat = decimal_degrees`) ...
 
 == Qualified Value
 
-Represents a single thing/concept with a typed literal. Used to store additional information that is not structly defined in the DINA models.
+A vocabulary where the item *qualifies* a value. The item (its `key`) names what is being described and a separate, typed value is stored alongside it. The item may constrain that value (type, unit, accepted values). Used for a set of known names whose values are not defined by the vocabulary itself, including information that is not strictly defined in the DINA models.
 
-Examples: pH: 7.2, grainSize: 2.7 mm
+Examples: `pH: 7.2`, `grainSize: 2.7 mm`, `species: Homo sapiens` (taxonomic rank)
+
+TIP: To choose between the two, ask whether a value is stored with the item. If the item alone is the data, use a `Controlled Term`. If the item is the key for a value, use a `Qualified Value`.
 
 == Managed Attribute
 
