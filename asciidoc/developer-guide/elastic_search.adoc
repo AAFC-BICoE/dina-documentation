@@ -2,6 +2,13 @@
 
 To add a new field to the mapping see DINA https://aafc-bicoe.github.io/dina-local-deployment/#_how_to_update_elasticsearch_mapping[deployment documentation].
 
+== Major Version Upgrade
+
+----
+GET /_migration/system_features
+----
+If upgrade is required, same endpoint but POST.
+
 == Update Mapping
 
 When a new mapping or new mapping property must be added to a live index the
